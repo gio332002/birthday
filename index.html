@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎂</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.js"></script>
+
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --warm:       #e8d5b0;
+  --brown:      #8b6340;
+  --dark-brown: #3d2b1f;
+  --gold:       #c9a84c;
+  --gold-light: #e8c97a;
+  --red-faded:  #a0392e;
+  --ink:        #2c1810;
+  --paper:      #faf4e8;
+  --cream:      #f5efe0;
+}
+
+body {
+  background: var(--dark-brown);
+  font-family: 'Cormorant Garamond', serif;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-height: 100vh; gap: 14px;
+}
+
+body::after {
+  content:''; position:fixed; inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none; z-index:1000; opacity:0.4;
+}
+
+.book-wrapper {
+  position:relative; z-index:10;
+  display:flex; justify-content:center; align-items:center;
+  width:100%; flex:1; padding:0 10px; min-height:0;
+}
+
+/* ── TRANG ── */
+.my-page { background-color: var(--paper); }
+.my-page.--cover { background:#0d0705; }
+.my-page.--back  { background:radial-gradient(ellipse at center,#1e0f05 0%,#0a0503 100%); }
+.my-page:not(.--cover):not(.--back) {
+  background-image: repeating-linear-gradient(
+    180deg, transparent, transparent 27px,
+    rgba(139,99,64,.06) 27px, rgba(139,99,64,.06) 28px
+  );
+}
+
+.page-content { position:absolute; inset:0; overflow:hidden; }
+
+/* ════════════════════════════════════════
+   VIỀN TRANG TRÍ — double line + góc hoa
+════════════════════════════════════════ */
+.border-deco {
+  position:absolute; inset:8px;
+  pointer-events:none; z-index:3;
+  /* viền đôi — ngoài mảnh, trong đứt đoạn */
+  border: 1px solid rgba(201,168,76,.55);
+  box-shadow: inset 0 0 0 4px rgba(201,168,76,.0),
+              inset 0 0 0 5px rgba(201,168,76,.18);
+}
+
+/* đường viền trong đứt nét */
+.border-deco::before {
+  content:'';
+  position:absolute; inset:4px;
+  border: 1px dashed rgba(201,168,76,.28);
+  pointer-events:none;
+}
+
+/* ✦ giữa cạnh trên + dưới */
+.border-deco::after {
+  content:'✦';
+  position:absolute; color:var(--gold); font-size:9px;
+  bottom:-5px; left:50%; transform:translateX(-50%);
+}
+
+/* góc trang trí SVG — 4 góc */
+.page-content::before {
+  content:'';
+  position:absolute; inset:0;
+  pointer-events:none; z-index:4;
+  background:
+    /* góc trên trái */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23c9a84c' stroke-width='1.2' opacity='0.7'%3E%3Cpath d='M6 6 L6 22 M6 6 L22 6'/%3E%3Cpath d='M6 6 Q14 6 14 14 Q14 6 22 6' fill='none'/%3E%3Ccircle cx='6' cy='6' r='2.5' fill='%23c9a84c' opacity='0.5'/%3E%3Ccircle cx='14' cy='6' r='1.2' fill='%23c9a84c' opacity='0.4'/%3E%3Ccircle cx='6' cy='14' r='1.2' fill='%23c9a84c' opacity='0.4'/%3E%3Cpath d='M10 10 Q14 8 18 10 Q14 12 10 10Z' fill='%23c9a84c' opacity='0.25'/%3E%3C/g%3E%3C/svg%3E")
+    no-repeat top 8px left 8px,
+    /* góc trên phải */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23c9a84c' stroke-width='1.2' opacity='0.7' transform='scale(-1,1) translate(-48,0)'%3E%3Cpath d='M6 6 L6 22 M6 6 L22 6'/%3E%3Cpath d='M6 6 Q14 6 14 14 Q14 6 22 6' fill='none'/%3E%3Ccircle cx='6' cy='6' r='2.5' fill='%23c9a84c' opacity='0.5'/%3E%3Ccircle cx='14' cy='6' r='1.2' fill='%23c9a84c' opacity='0.4'/%3E%3Ccircle cx='6' cy='14' r='1.2' fill='%23c9a84c' opacity='0.4'/%3E%3Cpath d='M10 10 Q14 8 18 10 Q14 12 10 10Z' fill='%23c9a84c' opacity='0.25'/%3E%3C/g%3E%3C/svg%3E")
+    no-repeat top 8px right 8px,
+    /* góc dưới trái */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23c9a84c' stroke-width='1.2' opacity='0.7' transform='scale(1,-1) translate(0,-48)'%3E%3Cpath d='M6 6 L6 22 M6 6 L22 6'/%3E%3Cpath d='M6 6 Q14 6 14 14 Q14 6 22 6' fill='none'/%3E%3Ccircle cx='6' cy='6' r='2.5' fill='%23c9a84c' opacity='0.5'/%3E%3Ccircle cx='14' cy='6' r='1.2' fill='%23c9a84c' opacity='0.4'/%3E%3Ccircle cx='6' cy='14' r='1.2' fill='%23c9a84c' opacity='0.4'/%3E%3Cpath d='M10 10 Q14 8 18 10 Q14 12 10 10Z' fill='%23c9a84c' opacity='0.25'/%3E%3C/g%3E%3C/svg%3E")
+    no-repeat bottom 8px left 8px,
+    /* góc dưới phải */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23c9a84c' stroke-width='1.2' opacity='0.7' transform='scale(-1,-1) translate(-48,-48)'%3E%3Cpath d='M6 6 L6 22 M6 6 L22 6'/%3E%3Cpath d='M6 6 Q14 6 14 14 Q14 6 22 6' fill='none'/%3E%3Ccircle cx='6' cy='6' r='2.5' fill='%23c9a84c' opacity='0.5'/%3E%3Ccircle cx='14' cy='6' r='1.2' fill='%23c9a84c' opacity='0.4'/%3E%3Ccircle cx='6' cy='14' r='1.2' fill='%23c9a84c' opacity='0.4'/%3E%3Cpath d='M10 10 Q14 8 18 10 Q14 12 10 10Z' fill='%23c9a84c' opacity='0.25'/%3E%3C/g%3E%3C/svg%3E")
+    no-repeat bottom 8px right 8px;
+}
+
+/* ornament giữa cạnh trên */
+.corner { position:absolute; color:var(--gold); font-size:14px; opacity:.6; z-index:4; }
+.tl{top:12px;left:12px} .tr{top:12px;right:12px}
+.bl{bottom:12px;left:12px} .br{bottom:12px;right:12px}
+
+/* ornament giữa cạnh trên & dưới — dải hoa */
+.corner.top-mid {
+  top:8px; left:50%; transform:translateX(-50%);
+  font-size:11px; letter-spacing:4px; opacity:.55;
+  font-family:'Special Elite',serif;
+}
+.corner.bot-mid {
+  bottom:8px; left:50%; transform:translateX(-50%);
+  font-size:11px; letter-spacing:4px; opacity:.55;
+  font-family:'Special Elite',serif;
+}
+
+.page-num {
+  position:absolute; bottom:14px; left:50%; transform:translateX(-50%);
+  font-family:'Special Elite',serif; font-size:9px;
+  color:var(--brown); letter-spacing:3px; z-index:2;
+}
+
+/* ════════════════════════════════
+   BÌA — chỉ hiện ảnh, không chữ
+════════════════════════════════ */
+.cover-img-slot { position:absolute; inset:0; overflow:hidden; }
+.cover-img-slot img { width:100%; height:100%; object-fit:cover; display:block; }
+
+.cover-border {
+  position:absolute; inset:10px;
+  border:1px solid rgba(201,168,76,.35);
+  pointer-events:none; z-index:3;
+}
+.cover-border::before,.cover-border::after {
+  content:'✦'; position:absolute; color:rgba(201,168,76,.55); font-size:9px;
+}
+.cover-border::before { top:-5px; left:50%; transform:translateX(-50%); }
+.cover-border::after  { bottom:-5px; left:50%; transform:translateX(-50%); }
+
+.cover-hint {
+  position:absolute; bottom:18px; right:20px; z-index:4;
+  display:flex; align-items:center; gap:5px;
+  color:rgba(201,168,76,.75); animation:floatX 2.5s ease-in-out infinite;
+  pointer-events:none; font-family:'Special Elite',serif; font-size:7.5px; letter-spacing:2px; text-transform:uppercase;
+}
+@keyframes floatX { 0%,100%{transform:translateX(0);opacity:.6} 50%{transform:translateX(4px);opacity:1} }
+
+/* ════════════════════════════════
+   GIM ẢNH — pf-wrap + ảnh gim thật + tilt
+════════════════════════════════ */
+
+/* Tất cả container cha phải overflow:visible để gim không bị cắt */
+.p1-row, .p1-photo,
+.p2-top, .p2-bot, .p2-photo,
+.p3-photos {
+  overflow: visible !important;
+}
+
+.pf-wrap {
+  position: relative;
+  margin-top: 26px; /* chừa đủ chỗ cho gim + khoảng trống trên */
+  overflow: visible; /* quan trọng — không clip gim */
+}
+
+/* ảnh gim thật — đặt file pin.png cùng thư mục */
+.pf-wrap .pin {
+  position: absolute;
+  top: -3px; /* dịch xuống so với trước, gim thấy rõ hơn */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px; height: 32px;
+  object-fit: contain;
+  z-index: 20; pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,.35));
+}
+
+/* bóng nhẹ bên dưới ảnh */
+.pf-wrap::after {
+  content: '';
+  position: absolute; bottom: -5px; left: 10%; right: 10%; height: 7px;
+  background: radial-gradient(ellipse, rgba(0,0,0,.18) 0%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+
+.pf {
+  position: relative; overflow: hidden;
+  background: white;
+  border: 5px solid #fff;
+  border-bottom-width: 8px;
+  box-shadow:
+    1px 1px 0 rgba(200,180,140,.3),
+    2px 4px 10px rgba(0,0,0,.22),
+    0 0 0 1px rgba(180,150,100,.1);
+  flex-shrink: 0;
+}
+
+/* ảnh nội dung bên trong khung */
+.pf > img:not(.pin) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: sepia(10%) contrast(.96) brightness(.97);
+  z-index: 1;
+}
+
+/* ════════════════════════════════════════
+   ★ CÁCH CHỈNH ẢNH VÀO GIỮA KHUNG ★
+   Thêm style="object-position: X Y" vào thẻ <img> bên trong .pf
+   X = left / center / right  (hoặc số % như 30%)
+   Y = top  / center / bottom (hoặc số % như 20%)
+
+   Ví dụ:
+   • Căn giữa (mặc định): object-position: center center
+   • Lấy phần trên:       object-position: center top
+   • Lấy phần dưới:       object-position: center bottom
+   • Dịch sang phải 30%:  object-position: 30% center
+════════════════════════════════════════ */
+.pf > img:not(.pin) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center; /* ← ĐỔI GIÁ TRỊ NÀY ĐỂ CHỈNH ẢNH */
+  display: block;
+  filter: sepia(10%) contrast(.96) brightness(.97);
+  z-index: 1;
+}
+/* ẩn placeholder khi có ảnh thật */
+.pf > img:not(.pin) ~ .pf-ph { display: none; }
+.pf input[type=file] { position:absolute; inset:0; opacity:0; cursor:pointer; z-index:5; }
+.pf-ph {
+  position:absolute; inset:0;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:4px;
+  background:linear-gradient(135deg, #ecdcbb, #d4b896);
+}
+.pf-ph .ico { font-size:14px; opacity:.38; }
+.pf-ph .tt  { font-family:'Special Elite',serif; font-size:7px; letter-spacing:1px; color:var(--brown); opacity:.6; text-align:center; }
+
+/* ── TYPOGRAPHY ── */
+.inner-pad {
+  position:absolute;
+  /* inset với offset trên lớn hơn để không clip gim */
+  top:0; left:0; right:0; bottom:0;
+  padding:22px 18px 20px;
+  /* padding-top lớn hơn để gim hàng đầu tiên hiện ra */
+  padding-top: 30px;
+  display:flex; flex-direction:column;
+  overflow: visible;
+}
+.lbl {
+  font-family:'Special Elite',serif; font-size:9px; letter-spacing:3px;
+  color:#5a3018; text-transform:uppercase; opacity:1; flex-shrink:0;
+}
+.hdg {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(15px,2.3vw,20px); font-style:italic;
+  color:#1e0e05; line-height:1.25;
+}
+.rule { display:flex; align-items:center; gap:5px; flex-shrink:0; margin:5px 0; }
+.rule::before,.rule::after { content:''; flex:1; height:1px; background:linear-gradient(to right,transparent,var(--gold),transparent); }
+.rule span { color:var(--gold); font-size:9px; }
+.txt {
+  font-size: clamp(12px, 1.6vw, 14.5px); /* tăng size */
+  line-height: 1.85;
+  color: #1a0e08; /* tối hơn nhiều so với var(--ink) */
+  font-weight: 400; /* từ 300 lên 400 */
+}
+.txt em {
+  font-style: italic;
+  color: #6b3a1f; /* nâu đậm hơn */
+  font-weight: 700; /* bold hơn */
+}
+.qt { border-left:2px solid var(--gold); padding:5px 10px; margin:3px 0; background:rgba(201,168,76,.06); flex-shrink:0; }
+.qt p { font-style:italic; font-size:clamp(11px,1.4vw,13px); color:#5a3018; line-height:1.65; font-weight:400; }
+.sep { height:1px; background:linear-gradient(to right,transparent,rgba(201,168,76,.28),transparent); flex-shrink:0; margin:4px 0; }
+
+/* ══════════════════════════════════
+   TRANG 1 — 3 khối xen kẽ chữ / ảnh
+══════════════════════════════════ */
+.p1-wrap { display:flex; flex-direction:column; flex:1; gap:2px; min-height:0; overflow:visible; padding-top:6px; padding-bottom:18px; }
+.p1-row  { display:flex; align-items:center; gap:8px; flex:1; min-height:0; overflow:visible; }
+.p1-row.rev { flex-direction:row-reverse; }
+.p1-text { flex:1; display:flex; flex-direction:column; justify-content:center; min-width:0; }
+.p1-photo { flex-shrink:0; width:34%; overflow:visible; }
+.p1-photo .pf { width:100%; aspect-ratio:3/4; }
+
+/* ══════════════════════════════════
+   TRANG 2 — 2 ảnh vuông góc chéo
+══════════════════════════════════ */
+.p2-wrap { display:flex; flex-direction:column; flex:1; gap:0; min-height:0; overflow:visible; justify-content:center; }
+.p2-top  { display:flex; flex-direction:row-reverse; align-items:center; gap:8px; flex:0 0 auto; overflow:visible; margin-bottom:10px; }
+.p2-bot  { display:flex; flex-direction:row;         align-items:center; gap:8px; flex:0 0 auto; overflow:visible; }
+.p2-photo{ flex-shrink:0; width:46%; overflow:visible; }
+.p2-photo .pf { width:100%; aspect-ratio:1/1; }
+.p2-text { flex:1; display:flex; flex-direction:column; justify-content:center; min-width:0; }
+
+/* ══════════════════════════════════
+   TRANG 3 — chữ | 2 ảnh 4:3 | chữ
+══════════════════════════════════ */
+.p3-wrap { display:flex; flex-direction:column; flex:1; gap:6px; min-height:0; overflow:visible; justify-content:center; }
+.p3-photos {
+  display:flex; gap:10px;
+  justify-content:center;
+  flex-shrink:0;
+  padding:0 4px;
+  overflow:visible;
+}
+.p3-photos .pf-wrap { width:46%; flex-shrink:0; }
+.p3-photos .pf { width:100%; aspect-ratio:4/3; }
+
+/* ══════════════════════════════════
+   NAV + NHẠC
+══════════════════════════════════ */
+#nav-bar {
+  display:flex; gap:14px; align-items:center;
+  z-index:20; padding-bottom:2px; flex-shrink:0;
+}
+.nav-btn {
+  width:46px; height:46px; border-radius:50%;
+  background:rgba(201,168,76,.13);
+  border:2px solid rgba(201,168,76,.45);
+  color:var(--gold); font-size:22px;
+  cursor:pointer; display:flex; align-items:center; justify-content:center;
+  transition:all .22s; user-select:none; line-height:1;
+  backdrop-filter:blur(4px);
+}
+.nav-btn:hover { background:rgba(201,168,76,.28); transform:scale(1.1); border-color:var(--gold); }
+.nav-btn:active { transform:scale(.94); }
+.nav-btn.disabled { opacity:.18; pointer-events:none; }
+#page-counter {
+  font-family:'Special Elite',serif; font-size:10px;
+  letter-spacing:4px; color:rgba(201,168,76,.5); min-width:80px; text-align:center;
+}
+
+#music-btn {
+  position:fixed; bottom:20px; right:20px; z-index:1001;
+  width:46px; height:46px; border-radius:50%;
+  background:var(--gold); border:2px solid var(--gold-light);
+  color:var(--dark-brown); font-size:19px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 20px rgba(201,168,76,.4); transition:transform .3s, box-shadow .3s;
+}
+#music-btn:hover { transform:scale(1.1); box-shadow:0 6px 28px rgba(201,168,76,.6); }
+#music-btn.playing { animation:pulse-ring 2s infinite; }
+@keyframes pulse-ring {
+  0%  { box-shadow:0 0 0 0   rgba(201,168,76,.5); }
+  70% { box-shadow:0 0 0 13px rgba(201,168,76,0); }
+  100%{ box-shadow:0 0 0 0   rgba(201,168,76,0); }
+}
+#music-tooltip {
+  position:fixed; bottom:74px; right:20px;
+  background:rgba(61,43,31,.95); color:var(--gold-light);
+  font-family:'Special Elite',serif; font-size:10px;
+  padding:6px 12px; border-radius:4px;
+  border:1px solid rgba(201,168,76,.3);
+  pointer-events:none; opacity:0; transform:translateY(4px); transition:all .3s; z-index:1001;
+}
+#music-tooltip.show { opacity:1; transform:translateY(0); }
+.note-float {
+  position:fixed; font-size:15px; pointer-events:none; z-index:997;
+  opacity:0; color:var(--gold); animation:note-rise 3s ease-out forwards;
+}
+@keyframes note-rise { 0%{opacity:0;transform:translateY(0) rotate(0)} 20%{opacity:.85} 100%{opacity:0;transform:translateY(-75px) rotate(28deg)} }
+</style>
+</head>
+<body>
+
+<div id="music-tooltip">♪ Nhấn để bật nhạc nền</div>
+<button id="music-btn">♪</button>
+
+<div class="book-wrapper">
+  <div id="book">
+
+    <!-- ════════ BÌA TRƯỚC — chỉ ảnh, không chữ ════════ -->
+    <div class="my-page --cover" data-density="hard">
+      <div class="page-content">
+        <div class="cover-img-slot">
+          <!-- ★ ẢNH BÌA TRƯỚC → thay "image/cover.png" bằng tên file của bạn -->
+          <img src="image/cover.png" alt="Ảnh bìa" onerror="this.style.display='none'">
+        </div>
+        <div class="cover-border"></div>
+        <div class="cover-hint"> &nbsp;→</div>
+      </div>
+    </div>
+
+    <!-- ════════ TRANG MỞ ĐẦU — lời mở đầu handwritten ════════ -->
+    <div class="my-page" data-density="hard">
+      <div class="page-content">
+        <div class="border-deco"></div>
+        <div class="corner top-mid">❧ ✦ ❧</div>
+        <div class="corner bot-mid">❧ ✦ ❧</div>
+        <div class="corner tl">❧</div><div class="corner tr">❧</div>
+
+        <!-- nền giấy có đường kẻ nhạt -->
+        <div style="position:absolute;inset:0;
+          background-image:repeating-linear-gradient(
+            180deg,transparent,transparent 34px,
+            rgba(139,99,64,.07) 34px,rgba(139,99,64,.07) 35px
+          );pointer-events:none;"></div>
+
+        <div style="position:absolute;inset:0;
+                    display:flex;flex-direction:column;
+                    justify-content:center;
+                    padding:44px 38px 44px 44px;">
+
+          <!-- dấu mở đầu thư -->
+          <div style="font-family:'Special Elite',serif;
+                      font-size:8.5px;letter-spacing:4px;
+                      color:#8b6340;text-transform:uppercase;
+                      margin-bottom:22px;opacity:.7;">
+            ✦ &nbsp; A letter to you &nbsp; ✦
+          </div>
+
+          <!-- nội dung chính — font chữ viết tay -->
+          <p style="font-family:'Cormorant Garamond',serif;
+                    font-size:clamp(15px,2.1vw,19px);
+                    line-height:2.1;
+                    color:#1a0e08;
+                    font-weight:400;
+                    font-style:italic;
+                    letter-spacing:.3px;">
+            Hello, this is the first time I've ever put my thoughts into a letter,
+            so it might be a bit messy.
+          </p>
+
+          <!-- separator nhỏ -->
+          <div style="width:40px;height:1px;
+                      background:var(--gold);
+                      margin:20px 0;opacity:.6;"></div>
+
+          <!-- đoạn chính — quote nổi bật -->
+          <div style="position:relative;
+                      padding:18px 20px 18px 28px;
+                      border-left:3px solid var(--gold);
+                      background:rgba(201,168,76,.05);
+                      margin-bottom:20px;">
+            <!-- dấu ngoặc kép trang trí -->
+            <div style="position:absolute;top:-14px;left:10px;
+                        font-family:'Playfair Display',serif;
+                        font-size:56px;color:var(--gold);
+                        opacity:.22;line-height:1;">"</div>
+            <p style="font-family:'Playfair Display',serif;
+                      font-size:clamp(14px,2vw,17px);
+                      line-height:1.95;
+                      color:#2c1810;
+                      font-style:italic;
+                      position:relative;z-index:1;">
+              But before the birthday wishes, I want you to remember this:<br><br>
+              In a world full of flowers,
+              <em style="color:#6b3a1f;font-weight:700;">
+                to me, you are the most beautiful one right now...
+              </em><br><br>
+              so please, always walk with your head held high and
+              <em style="color:#6b3a1f;font-weight:700;">
+                bloom in your own unique way.
+              </em>
+            </p>
+          </div>
+
+        </div>
+
+        <div class="page-num" style="letter-spacing:4px;">· · ·</div>
+        <div class="corner bl">❧</div><div class="corner br">❧</div>
+      </div>
+    </div>
+
+    <!-- ════════ TRANG 1 — 3 khối xen kẽ ════════ -->
+    <div class="my-page" data-density="hard">
+      <div class="page-content">
+        <div class="border-deco"></div>
+        <div class="corner top-mid">❧ ✦ ❧</div>
+        <div class="corner bot-mid">❧ ✦ ❧</div>
+        <div class="corner tl">❧</div><div class="corner tr">❧</div>
+
+        <div class="inner-pad">
+
+          <div class="p1-wrap">
+
+            <!-- Khối 1: chữ trái | ảnh phải +2° -->
+            <div class="p1-row rev">
+              <div class="p1-photo">
+                <div class="pf-wrap" style="transform:rotate(2deg)">
+                  <div class="pf">
+                    <!-- ★ ẢNH 1 → thay "image/1.png" -->
+                    <img src="image/1.png" alt="Ảnh 1" onerror="this.style.display='none'">
+                    <div class="pf-ph"><div class="ico">📷</div><div class="tt">Ảnh 1</div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="p1-text">
+                <p class="txt">Hế lô, chúc mừng sinh nhật m nhe! Tuổi 22 chúc m luôn vui vẻ, hạnh phúc bên những người thân và gia đình. <em>Đã xinh rồi thì tuổi mới càng ngày càng xinh đẹp hơn nữa nè.</em></p>
+              </div>
+            </div>
+
+            <div class="sep"></div>
+
+            <!-- Khối 2: ảnh trái -1.5° | chữ phải -->
+            <div class="p1-row">
+              <div class="p1-photo">
+                <div class="pf-wrap" style="transform:rotate(-1.5deg)">
+                  <div class="pf">
+                    <!-- ★ ẢNH 2 → thay "image/2.png" -->
+                    <img src="image/2.png" alt="Ảnh 2"
+                      style="object-position: 35% center"
+                      onerror="this.style.display='none'">
+                    <div class="pf-ph"><div class="ico">📷</div><div class="tt">Ảnh 2</div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="p1-text">
+                <p class="txt">Chúc m năm nay, năm sau và mấy năm tới nữa đều sẽ đạt được được mọi mục tiêu m đặt ra. <em>Làm gì cũng đều thuận lợi sớm đạt được cái m muốn nhe.</em></p>
+              </div>
+            </div>
+
+            <div class="sep"></div>
+
+            <!-- Khối 3: chữ trái | ảnh phải +1° -->
+            <div class="p1-row rev">
+              <div class="p1-photo">
+                <div class="pf-wrap" style="transform:rotate(1deg)">
+    
+                  <div class="pf" >
+                    <!-- ★ ẢNH 3 → thay "image/3.png" -->
+                    <img src="image/3.png" alt="Ảnh 3" onerror="this.style.display='none'">
+                    <div class="pf-ph"><div class="ico">📷</div><div class="tt">Ảnh 3</div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="p1-text">
+                <p class="txt">Và quan trọng nhất là tuổi mới phải thật bản lĩnh và kiên trì hơn. Đường m đi có lúc này lúc kia nhưng t tin m sẽ vững vàng vượt qua hết. <em>Cứ hết mình với ước mơ của mình nha. T luôn tin tưởng rằng sẽ có ngày m thành công thui!!!</em></p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="page-num">01</div>
+        <div class="corner bl">❧</div><div class="corner br">❧</div>
+      </div>
+    </div>
+
+    <!-- ════════ TRANG 2 — 2 ảnh vuông góc chéo ════════ -->
+    <div class="my-page" data-density="hard">
+      <div class="page-content">
+        <div class="border-deco"></div>
+        <div class="corner top-mid">❧ ✦ ❧</div>
+        <div class="corner bot-mid">❧ ✦ ❧</div>
+        <div class="corner tl">✼</div><div class="corner tr">✼</div>
+
+        <div class="inner-pad">
+          <div class="rule"><span>✼</span></div>
+
+          <div class="p2-wrap">
+
+            <!-- Trên: ảnh góc PHẢI +2.5° + chữ trái -->
+            <div class="p2-top">
+              <div class="p2-photo">
+                <div class="pf-wrap" style="transform:rotate(2.5deg)">
+                  <div class="pf">
+                    <!-- ★ ẢNH 4 → thay "image/4.png" -->
+                    <img src="image/4.png" alt="Ảnh 4" onerror="this.style.display='none'">
+                    <div class="pf-ph"><div class="ico">🎞</div><div class="tt">Ảnh 4</div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="p2-text" style="padding-top:8px;">
+                <p class="txt">Năm ngoái t biết m đã chịu nhiều vất vả khó khăn từ công việc cho đến mọi thứ trong cuộc sống nhưng mà m đã rất mạnh mẽ và <em>dũng cảm vượt qua hết những điều đó.</em></p>
+              </div>
+            </div>
+
+            <div class="sep" style="margin:5px 0"></div>
+
+            <!-- Dưới: ảnh góc TRÁI -2° + chữ phải -->
+            <div class="p2-bot">
+              <div class="p2-photo">
+                <div class="pf-wrap" style="transform:rotate(-2deg)">
+                  <div class="pf">
+                    <!-- ★ ẢNH 5 → thay "image/5.png" -->
+                    <img src="image/5.png" alt="Ảnh 5" onerror="this.style.display='none'">
+                    <div class="pf-ph"><div class="ico">🎞</div><div class="tt">Ảnh 5</div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="p2-text" style="padding-bottom:8px;text-align:right;">
+                <p class="txt" style="text-align:right;">Thật sự để mà nói thì t rất tự hào và ngưỡng mộ về những nỗ lực của m từ trước cho đến nay luôn á. M giỏi lắm <em>hãy tự tin về bản thân rằng mình sẽ làm được những điều mình muốn nhe</em> </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="page-num">02</div>
+        <div class="corner bl">✼</div><div class="corner br">✼</div>
+      </div>
+    </div>
+
+    <!-- ════════ TRANG 3 — chữ trên | 2 ảnh 4:3 giữa | chữ dưới ════════ -->
+    <div class="my-page" data-density="hard">
+      <div class="page-content">
+        <div class="border-deco"></div>
+        <div class="corner top-mid">❧ ✦ ❧</div>
+        <div class="corner bot-mid">❧ ✦ ❧</div>
+        <div class="corner tl">✾</div><div class="corner tr">✾</div>
+
+        <div class="inner-pad">
+
+          <div class="p3-wrap">
+
+            <!-- Chữ trên -->
+            <div style="flex-shrink:0;text-align:center;padding:2px 4px;">
+              <p class="txt" style="text-align:center;"><em>Năm nay tuy khởi đầu có hơi chập chững một xíu nhưng mà t tin là m sẽ vượt qua được</em> những điều đó và bước tiếp trên mục tiêu của m thui.</p>
+            </div>
+
+            <div class="sep"></div>
+
+            <!-- 2 ảnh 4:3 ngang, gần nhau, căn giữa -->
+            <div class="p3-photos">
+              <div class="pf-wrap" style="transform:rotate(-1.8deg)">
+                <div class="pf">
+                  <!-- ★ ẢNH 6 → thay "image/6.png" -->
+                  <img src="image/6.png" alt="Ảnh 6" onerror="this.style.display='none'">
+                  <div class="pf-ph"><div class="ico">📷</div><div class="tt">Ảnh 6</div></div>
+                </div>
+              </div>
+              <div class="pf-wrap" style="transform:rotate(1.5deg)">
+                <div class="pf">
+                  <!-- ★ ẢNH 7 → thay "image/7.png" -->
+                  <img src="image/7.png" alt="Ảnh 7" onerror="this.style.display='none'">
+                  <div class="pf-ph"><div class="ico">📷</div><div class="tt">Ảnh 7</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sep"></div>
+
+            <!-- Chữ dưới -->
+            <div style="flex-shrink:0;text-align:center;padding:2px 4px;">
+              <div class="qt"><p>Dù có chuyện gì xảy ra thì t vẫn luôn sẵn sàng bên cạnh lắng nghe giúp đỡ m nè</p> <p>Cố gắng lên nhe.</p></div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="page-num">03</div>
+        <div class="corner bl">✾</div><div class="corner br">✾</div>
+      </div>
+    </div>
+
+    <!-- ════════ TRANG 4 — chỉ chữ, không ảnh ════════ -->
+    <div class="my-page" data-density="hard">
+      <div class="page-content">
+        <div class="border-deco"></div>
+        <div class="corner top-mid">❧ ✦ ❧</div>
+        <div class="corner bot-mid">❧ ✦ ❧</div>
+        <div class="corner tl">★</div><div class="corner tr">★</div>
+
+        <!-- nền kẻ dòng nhạt -->
+        <div style="position:absolute;inset:0;pointer-events:none;
+          background-image:repeating-linear-gradient(
+            180deg,transparent,transparent 30px,
+            rgba(139,99,64,.05) 30px,rgba(139,99,64,.05) 31px
+          );"></div>
+
+        <div style="position:absolute;inset:0;
+                    display:flex;flex-direction:column;
+                    align-items:center;justify-content:center;
+                    padding:40px 36px;text-align:center;gap:0;">
+
+          <!-- label nhỏ trên -->
+          <div style="font-family:'Special Elite',serif;font-size:8px;
+                      letter-spacing:5px;color:#8b6340;text-transform:uppercase;
+                      opacity:.65;margin-bottom:28px;">
+            ✦ &nbsp; a reminder &nbsp; ✦
+          </div>
+
+          <!-- dấu ngoặc kép trang trí -->
+          <div style="font-family:'Playfair Display',serif;font-size:72px;
+                      color:var(--gold);opacity:.18;line-height:.7;
+                      margin-bottom:10px;align-self:flex-start;padding-left:8px;">
+            "
+          </div>
+
+          <!-- câu chính — to, đẹp, chia dòng rõ ràng -->
+          <div style="font-family:'Playfair Display',serif;
+                      font-size:clamp(16px,2.6vw,22px);
+                      font-weight:400;font-style:italic;
+                      color:#1e0e05;line-height:1.75;
+                      margin-bottom:22px;">
+            Every time you feel lonely or lost,<br>
+            like the world has left you behind,<br>
+            please remember:
+          </div>
+
+          <!-- separator vàng -->
+          <div style="width:50px;height:1px;background:var(--gold);
+                      opacity:.6;margin-bottom:22px;"></div>
+
+          <!-- câu highlight — màu vàng, bold -->
+          <div style="font-family:'Playfair Display',serif;
+                      font-size:clamp(18px,3vw,26px);
+                      font-weight:700;font-style:italic;
+                      color:var(--gold);line-height:1.55;
+                      margin-bottom:28px;
+                      text-shadow:0 0 30px rgba(201,168,76,.15);">
+            you will always have me<br>right here by your side.
+          </div>
+
+          <!-- separator -->
+          <div style="width:50px;height:1px;background:var(--gold);
+                      opacity:.6;margin-bottom:24px;"></div>
+
+          <!-- chữ ký -->
+          <div style="font-family:'Playfair Display',serif;
+                      font-style:italic;
+                      font-size:clamp(13px,1.8vw,16px);
+                      color:#8b6340;letter-spacing:.5px;">
+            Trung Anh
+          </div>
+
+          <!-- dấu ✦ cuối -->
+          <div style="font-family:'Special Elite',serif;font-size:14px;
+                      letter-spacing:12px;color:var(--gold);
+                      opacity:.45;margin-top:22px;">
+            ✦ ✦ ✦
+          </div>
+
+        </div>
+
+        <div class="page-num" style="z-index:3;">04</div>
+        <div class="corner bl">★</div><div class="corner br">★</div>
+      </div>
+    </div>
+
+    <!-- ════════ BÌA SAU — đóng sách (lật qua là hết) ════════ -->
+    <div class="my-page --back" data-density="hard">
+      <div class="page-content">
+        <div class="cover-img-slot">
+          <!-- ★ ẢNH BÌA SAU → thay "image/behind.png" bằng tên file của bạn -->
+          <img src="image/behind.png" alt="Ảnh cuối" onerror="this.style.display='none'">
+        </div>
+        <div class="cover-border"></div>
+        <div style="position:absolute;bottom:20px;left:50%;transform:translateX(-50%);
+                    z-index:5;text-align:center;pointer-events:none;">
+        </div>
+      </div>
+    </div>
+
+  </div><!-- #book -->
+</div>
+
+<div id="nav-bar">
+  <button class="nav-btn disabled" id="btn-prev">&#8249;</button>
+  <div id="page-counter">1 / 6</div>
+  <button class="nav-btn" id="btn-next">&#8250;</button>
+</div>
+
+<audio id="bg-music" loop preload="none">
+  <source src="blue (instrumental).mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const pageFlip = new St.PageFlip(document.getElementById('book'), {
+    width: 400, height: 576,
+    size: 'stretch',
+    minWidth: 300, maxWidth: 520,
+    minHeight: 420, maxHeight: 720,
+    maxShadowOpacity: 0.55,
+    showCover: true,
+    flippingTime: 1200,
+    swipeDistance: 30,
+    mobileScrollSupport: false,
+  });
+
+  pageFlip.loadFromHTML(document.querySelectorAll('.my-page'));
+
+  const TOTAL = 6;
+
+  function updateNav(p) {
+    document.getElementById('page-counter').textContent = (p + 1) + ' / ' + TOTAL;
+    document.getElementById('btn-prev').classList.toggle('disabled', p === 0);
+    document.getElementById('btn-next').classList.toggle('disabled', p >= TOTAL - 1);
+  }
+
+  document.getElementById('btn-next').addEventListener('click', () => pageFlip.flipNext());
+  document.getElementById('btn-prev').addEventListener('click', () => pageFlip.flipPrev());
+  pageFlip.on('flip', e => updateNav(e.data));
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') pageFlip.flipNext();
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   pageFlip.flipPrev();
+  });
+});
+
+function loadPhoto(input) {
+  if (!input.files || !input.files[0]) return;
+  const reader = new FileReader();
+  const frame = input.closest('.pf');
+  reader.onload = e => {
+    const ph = frame.querySelector('.pf-ph');
+    let img = frame.querySelector('img');
+    if (!img) { img = document.createElement('img'); img.alt=''; frame.appendChild(img); }
+    img.src = e.target.result;
+    if (ph) ph.style.display = 'none';
+    input.style.zIndex = 6;
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+const audio = document.getElementById('bg-music');
+const btn   = document.getElementById('music-btn');
+const tt    = document.getElementById('music-tooltip');
+let mStarted = false;
+
+setTimeout(() => { tt.classList.add('show'); setTimeout(() => tt.classList.remove('show'), 4000); }, 1500);
+
+btn.addEventListener('click', toggleMusic);
+document.addEventListener('click', function tryAuto(e) {
+  if (!mStarted && e.target !== btn) {
+    mStarted = true;
+    audio.volume = 0;
+    audio.play().then(() => { fade(0,.38,2000); btn.textContent='♬'; btn.classList.add('playing'); schedNote(); }).catch(()=>{});
+  }
+  document.removeEventListener('click', tryAuto);
+}, { once: false });
+
+function toggleMusic() {
+  if (audio.paused) {
+    audio.volume = 0; audio.play().catch(()=>{});
+    fade(0,.38,1500); btn.textContent='♬'; btn.classList.add('playing');
+    tt.textContent='♬ Đang phát'; tt.classList.add('show');
+    setTimeout(() => tt.classList.remove('show'), 2000); schedNote();
+  } else {
+    fade(audio.volume,0,1000,()=>audio.pause()); btn.textContent='♪'; btn.classList.remove('playing');
+  }
+}
+
+function fade(from,to,ms,cb) {
+  audio.volume = from;
+  const steps=30, dt=ms/steps, dp=(to-from)/steps; let n=0;
+  const t = setInterval(() => {
+    n++; audio.volume = Math.max(0,Math.min(1,from+dp*n));
+    if (n>=steps) { clearInterval(t); if(cb)cb(); }
+  }, dt);
+}
+
+function schedNote() {
+  if (audio.paused) return;
+  const el = document.createElement('div'); el.className='note-float';
+  el.textContent = ['♪','♫','♬','♩'][Math.floor(Math.random()*4)];
+  el.style.right = (18+Math.random()*36)+'px'; el.style.bottom='66px';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(), 3200);
+  setTimeout(schedNote, 2000+Math.random()*3200);
+}
+</script>
+<!-- ══ BOKEH CANVAS — bụi nắng / đom đóm ══ -->
+<canvas id="bokeh-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:998;"></canvas>
+
+<script>
+/* ════════ BOKEH — đốm sáng lơ lửng ════════ */
+(function() {
+  const canvas = document.getElementById('bokeh-canvas');
+  const ctx    = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const COLORS = [
+    'rgba(201,168,76,',
+    'rgba(232,197,120,',
+    'rgba(255,240,200,',
+    'rgba(255,220,150,',
+    'rgba(200,230,180,',
+  ];
+
+  const DOTS = 38;
+  const dots = Array.from({length: DOTS}, () => ({
+    x:    Math.random() * window.innerWidth,
+    y:    Math.random() * window.innerHeight + window.innerHeight,
+    r:    2 + Math.random() * 5,
+    speed: 0.18 + Math.random() * 0.35,
+    drift: (Math.random() - 0.5) * 0.4,
+    alpha: 0.08 + Math.random() * 0.22,
+    maxA:  0.1  + Math.random() * 0.28,
+    phase: Math.random() * Math.PI * 2,
+    color: COLORS[Math.floor(Math.random() * COLORS.length)],
+    pulse: 0.004 + Math.random() * 0.008,
+  }));
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    dots.forEach(d => {
+      d.y    -= d.speed;
+      d.x    += d.drift;
+      d.phase += d.pulse;
+      const a = d.alpha + Math.sin(d.phase) * (d.maxA * 0.4);
+      if (d.y < -20) { d.y = canvas.height + 10; d.x = Math.random() * canvas.width; }
+      if (d.x < -20 || d.x > canvas.width + 20) d.x = Math.random() * canvas.width;
+      const grad = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r * 3);
+      grad.addColorStop(0,   d.color + Math.min(a, 0.6) + ')');
+      grad.addColorStop(0.4, d.color + Math.min(a * 0.5, 0.3) + ')');
+      grad.addColorStop(1,   d.color + '0)');
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r * 3, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
